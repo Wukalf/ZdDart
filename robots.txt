@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wukalf.github.io/ZdDart/sitemap.xml
