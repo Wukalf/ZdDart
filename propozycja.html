@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>propozycja</title>
+    <link rel="icon" type="image/jpeg" href="gfx/logo.jpg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+    <div class="marka">
+        <img src="gfx/logo.jpg" alt="logoZdDart" class="logoimg">
+        <h1>ZdDart</h1>
+    </div>
+    <nav>
+        <a href="index.html">główna</a>
+        <a href="produkty.html">produkty</a>
+        <a href="linki.html">linki</a>
+        <a href="propozycja.html">propozycja</a>
+    </nav>
+</header>
+<main>
+    <section>
+        <h2>Wyślij propozycję</h2>
+        <p>Masz propozycję odnośnie tej strony? Napisz ją w ppniższym polu, a twoja wiadomość trafi do autora</p>
+        <form action="https://formspree.io/f/xzegawlj" method="POST">
+            <p>
+                <label>Twój email opcjonalnie<br>
+                    <input type="email" name="email">
+                </label>
+            </p>
+            <p>
+                <label>propozycja<br>
+                    <textarea name="propozycja" rows="6" cols="45" placeholder="[na przykład] Dodajcie więcej kolorów Winmau Fusion." required></textarea>
+                </label>
+            </p>
+            <p>
+                <button type="submit">Wyślij propozycję</button>
+            </p>
+        </form>
+    </section>
+</main>
+<footer>
+    <p>ZdDart</p>
+</footer>
+</body>
+</html>

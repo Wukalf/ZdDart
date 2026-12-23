@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>ZdDart</title>
+    <link rel="icon" type="image/jpeg" href="gfx/logo.jpg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <div class="marka">
+        <img src="gfx/logo.jpg" alt="logoZdDart" class="logoimg">
+        <h1>ZdDart</h1>
+    </div>
+    <nav>
+        <a href="index.html">główna</a>
+        <a href="produkty.html">produkty</a>
+        <a href="linki.html">linki</a>
+        <a href="propozycja.html">propozycja</a>
+    </nav>
+</header>
+
+<main>
+    <section>
+        <h2>Slider</h2>
+        <div class="ukladslidera">
+            <img id="slajd" src="gfx/winmaubladex.png" alt="Tarcza dart" class="sliderimg">
+            <div>
+                <p id="opisslajdu" class="podpisslajdu">Winmau Blade X</p>
+            </div>
+        </div>
+    </section>
+    <br>
+    <section>
+        <h2>Składanie lotki</h2>
+        <div class="ukladlotki">
+            <div class="lotka">
+                <img id="czpiorko" src="gfx/targetkflexgameover.jpg" alt="Piórko">
+                <img id="czbarrel" src="gfx/targetbolide03.jpg" alt="Barrel">
+                <img id="czgrot" src="gfx/grotsrebrny.jpg" alt="Grot">
+            </div>
+
+            <div class="opcjelotki">
+                <label>Grot:
+                    <select id="grot" onchange="zmien('grot', this.value)">
+                        <option value="gfx/grotsrebrny.jpg">Grot srebrny</option>
+                        <option value="gfx/grotczarny.jpg">Grot czarny</option>
+                        <option value="gfx/grotzłoty.jpg">Grot złoty</option>
+                    </select>
+                </label>
+
+                <label>Barrel:
+                    <select id="barrel" onchange="zmien('barrel', this.value)">
+                        <option value="gfx/targetbolide03.jpg">Target Bolide 03</option>
+                        <option value="gfx/reddragonjavelin.jpg">Red Dragon Javelin</option>
+                        <option value="gfx/winmaufoxfireurban.jpg">Winmau Foxfire Urban</option>
+                        <option value="gfx/bullsvintagoshark.jpg">Bull's Vintago Shark</option>
+                        <option value="gfx/missionzero.jpg">Mission Zero</option>
+                        <option value="gfx/shotcelt.jpg">Shot Celt</option>
+                        <option value="gfx/unicornhexium2.jpg">Unicorn Hexium 2</option>
+                    </select>
+                </label>
+
+                <label>Zintegrowane piórko:
+                    <select id="piorko" onchange="zmien('piorko', this.value)">
+                        <option value="gfx/targetkflexgameover.jpg">Target K-Flex Game Over</option>
+                        <option value="gfx/targetkshiftclear.jpg">Target K-Shift Clear</option>
+                        <option value="gfx/winmaufusiongreen.jpg">Winmau Fusion Green</option>
+                        <option value="gfx/cuesoulrostt19.jpg">Cuesoul ROST T19</option>
+                        <option value="gfx/missionforce90green.jpg">Mission Force 90 Green</option>
+                        <option value="gfx/unicornforgepink.jpg">Unicorn Forge Pink</option>
+                        <option value="gfx/harrowssoloyellow.jpg">Harrows Solo Yellow</option>
+                    </select>
+                </label>
+
+                <p id="kosztlotki" class="cena">Koszt zestawu lotek: 340 zł</p>
+
+                <button type="button" onclick="pobierzlotke()">Pobierz obraz lotki.</button>
+
+                <p class="podpowiedz">Nie ma elementu, którego szukasz? Wejdź w zakładkę <a href="propozycja.html" class="link1">propozycja</a> i napisz propozycję.</p>
+                <p>Ceny lotek z tego wyboru i innych produktów poznasz w zakładce produkty.</a></p>
+            </div>
+        </div>
+    </section>
+    <br>
+    <section>
+        <h2>Checkouty powyżej 100</h2>
+        <p>Wpisz liczbę do skończenia od 101 do 170.</p>
+        <input type="number" id="punkty" min="101" max="170">
+        <button type="button" onclick="liczcheckout()">Sprawdź</button>
+        <p id="wynikcheckout">Wynik: -</p>
+    </section>
+</main>
+
+<footer>
+    <p>ZdDart</p>
+</footer>
+
+<script>
+    const cenybarelli = {
+        "gfx/reddragonjavelin.jpg": 150,
+        "gfx/winmaufoxfireurban.jpg": 180,
+        "gfx/targetbolide03.jpg": 280,
+        "gfx/unicornhexium2.jpg": 360,
+        "gfx/bullsvintagoshark.jpg": 420,
+        "gfx/missionzero.jpg": 500,
+        "gfx/shotcelt.jpg": 670
+    };
+
+    const cenapiorek = {
+        "gfx/targetkshiftclear.jpg": 70
+    };
+
+    function liczkosztlotki() {
+        const cenagrotu = 30;
+        const wybranybarrel = document.getElementById("barrel").value;
+        const wybranepiorko = document.getElementById("piorko").value;
+        const cenabarella = cenybarelli[wybranybarrel] || 0;
+        const cenapiorka = cenapiorek[wybranepiorko] || 30;
+        const suma = cenagrotu + cenabarella + cenapiorka;
+
+        document.getElementById("kosztlotki").innerText = "Koszt zestawu lotek: " + suma + " zł";
+    }
+
+    function zmien(element, plik) {
+        const img = document.getElementById("cz" + element);
+        if (img) {
+            img.src = plik;
+        }
+        liczkosztlotki();
+    }
+
+    liczkosztlotki();
+
+    function pobierzlotke() {
+        const piorko = document.getElementById("czpiorko");
+        const barrel = document.getElementById("czbarrel");
+        const grot = document.getElementById("czgrot");
+        const canvas = document.createElement("canvas");
+        const skala = 3;
+        canvas.width = 240 * skala;
+        canvas.height = 330 * skala;
+        const ctx = canvas.getContext("2d");
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        const h1 = 135 * skala;
+        const h2 = 95 * skala;
+        const h3 = 60 * skala;
+        const w1 = (piorko.naturalWidth / piorko.naturalHeight) * h1;
+        const w2 = (barrel.naturalWidth / barrel.naturalHeight) * h2;
+        const w3 = (grot.naturalWidth / grot.naturalHeight) * h3;
+        ctx.drawImage(piorko, (canvas.width - w1) / 2, 20 * skala, w1, h1);
+        ctx.drawImage(barrel, (canvas.width - w2) / 2, (20 + 135) * skala, w2, h2);
+        ctx.drawImage(grot, (canvas.width - w3) / 2, (20 + 135 + 95) * skala, w3, h3);
+        try {
+            const link = document.createElement("a");
+            link.download = "mojalotka.png";
+            link.href = canvas.toDataURL("image/png");
+            link.click();
+        } catch (e) {
+            alert("Obraz można pobrać gdy strona jest uruchomiona przez serwer lokalny.");
+        }
+    }
+
+    const slajdy = [
+        { plik: "gfx/winmaubladex.png", opis: "Winmau Blade X" },
+        { plik: "gfx/targettor.png", opis: "Target TOR" },
+        { plik: "gfx/unicorneclipseultra2.0.png", opis: "Unicorn Eclipse ultra 2.0" }
+    ];
+    let nr = 0;
+    setInterval(function () {
+        nr = (nr + 1) % slajdy.length;
+        const slajdImg = document.getElementById("slajd");
+        const slajdOpis = document.getElementById("opisslajdu");
+        if (slajdImg && slajdOpis) {
+            slajdImg.src = slajdy[nr].plik;
+            slajdOpis.innerText = slajdy[nr].opis;
+        }
+    }, 3500);
+
+    function liczcheckout() {
+        const pole = document.getElementById("punkty");
+        const wynik = document.getElementById("wynikcheckout");
+        const pkt = Number(pole.value);
+
+        if (!pkt || pkt <= 100 || pkt > 170) {
+            wynik.innerText = "Wpisz liczbę z przedziału 100-170.";
+            return;
+        }
+
+        let droga = "";
+
+        switch (pkt) {
+            case 170: droga = "T20, T20, BULL"; break;
+            case 167: droga = "T20, T19, BULL"; break;
+            case 164: droga = "T20, T18, BULL"; break;
+            case 161: droga = "T20, T17, BULL"; break;
+            case 160: droga = "T20, T20, D20"; break;
+            case 158: droga = "T20, T20, D19"; break;
+            case 157: droga = "T20, T19, D20"; break;
+            case 156: droga = "T20, T20, D18"; break;
+            case 155: droga = "T20, T19, D19"; break;
+            case 154: droga = "T20, T18, D20"; break;
+            case 153: droga = "T20, T19, D18"; break;
+            case 152: droga = "T20, T20, D16"; break;
+            case 151: droga = "T20, T17, D20"; break;
+            case 150: droga = "T20, T18, D18"; break;
+            case 149: droga = "T20, T19, D16"; break;
+            case 148: droga = "T20, T16, D20"; break;
+            case 147: droga = "T20, T17, D18"; break;
+            case 146: droga = "T20, T18, D16"; break;
+            case 145: droga = "T20, T15, D20"; break;
+            case 144: droga = "T20, T20, D12"; break;
+            case 143: droga = "T20, T17, D16"; break;
+            case 142: droga = "T20, T14, D20"; break;
+            case 141: droga = "T20, T19, D12"; break;
+            case 140: droga = "T20, T20, D10"; break;
+            case 139: droga = "T19, T14, D20"; break;
+            case 138: droga = "T20, T18, D12"; break;
+            case 137: droga = "T20, T19, D10"; break;
+            case 136: droga = "T20, T20, D8"; break;
+            case 135: droga = "T20, T17, D12"; break;
+            case 134: droga = "T20, T14, D16"; break;
+            case 133: droga = "T20, T19, D8"; break;
+            case 132: droga = "T20, T16, D12"; break;
+            case 131: droga = "T20, T13, D16"; break;
+            case 130: droga = "T20, T18, D8"; break;
+            case 129: droga = "T19, T16, D12"; break;
+            case 128: droga = "T18, T14, D16"; break;
+            case 127: droga = "T20, T17, D8"; break;
+            case 126: droga = "T19, T19, D6"; break;
+            case 125: droga = "25, T20, D20"; break;
+            case 124: droga = "T20, D16, D16"; break;
+            case 123: droga = "T19, T16, D9"; break;
+            case 122: droga = "T18, T18, D7"; break;
+            case 121: droga = "T20, T11, D14"; break;
+            case 120: droga = "T20, 20, D20"; break;
+            case 119: droga = "T19, T12, D13"; break;
+            case 118: droga = "T20, 18, D20"; break;
+            case 117: droga = "T20, 17, D20"; break;
+            case 116: droga = "T20, 16, D20"; break;
+            case 115: droga = "T20, 15, D20"; break;
+            case 114: droga = "T20, 14, D20"; break;
+            case 113: droga = "T20, 13, D20"; break;
+            case 112: droga = "T20, 12, D20"; break;
+            case 111: droga = "T20, 11, D20"; break;
+            case 110: droga = "T20, 10, D20"; break;
+            case 109: droga = "T20, 9, D20"; break;
+            case 108: droga = "T20, 16, D16"; break;
+            case 107: droga = "T19, 18, D16"; break;
+            case 106: droga = "T20, 14, D16"; break;
+            case 105: droga = "T20, 13, D16"; break;
+            case 104: droga = "T18, 18, D16"; break;
+            case 103: droga = "T19, 10, D18"; break;
+            case 102: droga = "T20, 10, D16"; break;
+            case 101: droga = "T20, 9, D16"; break;
+            case 169: droga = "Brak zamknięcia trzema lotkami."; break;
+            case 168: droga = "Brak zamknięcia trzema lotkami."; break;
+            case 166: droga = "Brak zamknięcia trzema lotkami."; break;
+            case 165: droga = "Brak zamknięcia trzema lotkami."; break;
+            case 163: droga = "Brak zamknięcia trzema lotkami."; break;
+            case 162: droga = "Brak zamknięcia trzema lotkami."; break;
+            case 159: droga = "Brak zamknięcia trzema lotkami."; break;
+            default: droga = "Brak zdefiniowanego zamknięcia.";
+        }
+        wynik.innerText = "Zamknięcie " + pkt + ": " + droga;
+    }
+</script>
+</body>
+</html>
