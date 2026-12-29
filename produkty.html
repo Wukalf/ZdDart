@@ -2,6 +2,7 @@
 <html lang="pl">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>produkty</title>
     <link rel="icon" type="image/jpeg" href="gfx/logo.jpg">
     <link rel="stylesheet" href="css/style.css">
@@ -19,14 +20,21 @@
         <a href="propozycja.html">propozycja</a>
     </nav>
 </header>
+
+<div class="kategorie-tabs" aria-label="Kategorie produktów">
+    <button type="button" data-panel="tarcze-panel" class="is-active">Tarcze</button>
+    <button type="button" data-panel="lotki-panel">Lotki</button>
+</div>
+
 <main>
     <section class="galeria">
         <h2>produkty</h2>
         <p>Kliknij na wybrany produkt aby go powiększyć.</p>
-        <div class="kolumnygalerii">
-            <div class="kolumna">
-                <h3>tarcze </h3>
-                 <div class="wiersztarczy">
+
+        <div class="kolumna" data-panel="tarcze-panel">
+            <h3>tarcze </h3>
+            <div class="siatka-produktow">
+                <div class="wiersztarczy">
                     <img src="gfx/winmauprosfb.png" alt="Winmau Pro SFB" onclick="otworzlightbox(this)">
                     <div>
                         <p class="nazwaproduktu">Winmau Pro SFB</p>
@@ -69,6 +77,13 @@
                     </div>
                 </div>
                 <div class="wiersztarczy">
+                    <img src="gfx/winmaublade7T.png" alt="Winmau Blade 7T" onclick="otworzlightbox(this)">
+                    <div>
+                        <p class="nazwaproduktu">Winmau Blade 7T</p>
+                        <p class="cena">~500 zł</p>
+                    </div>
+                </div>
+                <div class="wiersztarczy">
                     <img src="gfx/winmaubladex.png" alt="Winmau Blade X" onclick="otworzlightbox(this)">
                     <div>
                         <p class="nazwaproduktu">Winmau Blade X</p>
@@ -76,13 +91,23 @@
                     </div>
                 </div>
             </div>
-            <div class="kolumna">
-                <h3>lotki </h3>
+        </div>
+
+        <div class="kolumna panel-ukryty" data-panel="lotki-panel">
+            <h3>lotki </h3>
+            <div class="siatka-produktow">
                 <div class="wierszlotki">
                     <img src="gfx/produktreddragonjavelin.png" alt="Red Dragon Javelin" onclick="otworzlightbox(this)">
                     <div>
                         <p class="nazwaproduktu">Red Dragon Javelin</p>
                         <p class="cena">~150 zł</p>
+                    </div>
+                </div>
+                <div class="wierszlotki">
+                    <img src="gfx/produkttargetgroupO01.png" alt="Target Group O 01" onclick="otworzlightbox(this)">
+                    <div>
+                        <p class="nazwaproduktu">Target Group O 01</p>
+                        <p class="cena">~160 zł</p>
                     </div>
                 </div>
                 <div class="wierszlotki">
@@ -92,11 +117,25 @@
                         <p class="cena">~180 zł</p>
                     </div>
                 </div>
-                 <div class="wierszlotki">
+                <div class="wierszlotki">
+                    <img src="gfx/produkttargetbuzz03.png" alt="Target Buzz 03" onclick="otworzlightbox(this)">
+                    <div>
+                        <p class="nazwaproduktu">Target Buzz 03</p>
+                        <p class="cena">~210 zł</p>
+                    </div>
+                </div>
+                <div class="wierszlotki">
                     <img src="gfx/produkttargetbolide03.png" alt="Target Bolide 03" onclick="otworzlightbox(this)">
                     <div>
                         <p class="nazwaproduktu">Target Bolide 03</p>
                         <p class="cena">~280 zł</p>
+                    </div>
+                </div>
+                <div class="wierszlotki">
+                    <img src="gfx/produkttargetbolide02.png" alt="Target Bolide 02" onclick="otworzlightbox(this)">
+                    <div>
+                        <p class="nazwaproduktu">Target Bolide 02</p>
+                        <p class="cena">~300 zł</p>
                     </div>
                 </div>
                 <div class="wierszlotki">
@@ -106,11 +145,25 @@
                         <p class="cena">~360 zł</p>
                     </div>
                 </div>
-                    <div class="wierszlotki">
+                <div class="wierszlotki">
+                    <img src="gfx/produktwinmaufirestormflame.png" alt="Winmau Firestorm Flame" onclick="otworzlightbox(this)">
+                    <div>
+                        <p class="nazwaproduktu">Winmau Firestorm Flame</p>
+                        <p class="cena">~390 zł</p>
+                    </div>
+                </div>
+                <div class="wierszlotki">
                     <img src="gfx/produktbullsvintagoshark.png" alt="Bull's Vintago Shark" onclick="otworzlightbox(this)">
                     <div>
                         <p class="nazwaproduktu">Bull's Vintago Shark</p>
                         <p class="cena">~420 zł</p>
+                    </div>
+                </div>
+                <div class="wierszlotki">
+                    <img src="gfx/produktwinmaulunaris.png" alt="Winmau Lunaris" onclick="otworzlightbox(this)">
+                    <div>
+                        <p class="nazwaproduktu">Winmau Lunaris</p>
+                        <p class="cena">~460 zł</p>
                     </div>
                 </div>
                 <div class="wierszlotki">
@@ -126,7 +179,6 @@
                         <p class="nazwaproduktu">Shot Celt</p>
                         <p class="cena">~670 zł</p>
                     </div>
-                </div>
                 </div>
             </div>
         </div>
@@ -150,6 +202,26 @@
     {
         document.getElementById('lightbox').style.display = 'none';
     }
+
+    (function () {
+        const buttons = document.querySelectorAll(".kategorie-tabs button");
+        const panels = document.querySelectorAll(".galeria > .kolumna[data-panel]");
+
+        function setPanel(name) {
+            panels.forEach((p) => {
+                p.classList.toggle("panel-ukryty", p.dataset.panel !== name);
+            });
+            buttons.forEach((b) => {
+                b.classList.toggle("is-active", b.dataset.panel === name);
+            });
+        }
+
+        buttons.forEach((btn) => {
+            btn.addEventListener("click", function () {
+                setPanel(btn.dataset.panel);
+            });
+        });
+    })();
 </script>
 </body>
 </html>
