@@ -86,6 +86,11 @@ textarea:focus-visible
     outline-offset: 2px;
 }
 
+.mobile-tabs 
+{
+    display: none;
+}
+
 main 
 {
     max-width: 960px;
@@ -474,34 +479,137 @@ footer
         padding: 18px 16px;
     }
 }
-@media (max-width: 768px) {
-  nav {
-    flex-wrap: wrap;
-    gap: 8px 14px;
-  }
 
-  nav a {
-    padding: 6px 8px;
-    font-size: 0.95rem;
-  }
+@media (max-width: 768px) 
+{
+    header 
+    {
+        padding: 12px 14px;
+    }
 
-  .slider,
-  .skladanie-lotki {
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-  }
+    nav 
+    {
+        gap: 6px 12px;
+    }
 
-  .slider img {
-    max-width: 260px;
-    width: 100%;
-    height: auto;
-  }
+    nav a 
+    {
+        padding: 6px 4px;
+        font-size: 15px;
+    }
 
-  select,
-  button,
-  input {
-    min-height: 44px;
-    font-size: 16px;
-  }
+    .mobile-tabs 
+    {
+        display: flex;
+        gap: 8px;
+        padding: 10px 12px;
+        background-color: #141414;
+        border-bottom: 1px solid #2c2c2c;
+        position: sticky;
+        top: 0;
+        z-index: 20;
+    }
+
+    .mobile-tabs button 
+    {
+        flex: 1;
+        min-height: 44px;
+        padding: 8px 6px;
+        font-size: 13px;
+        background-color: #222222;
+        color: #eeeeee;
+        border: 1px solid #3a3a3a;
+        box-shadow: none;
+        transform: none;
+    }
+
+    .mobile-tabs button.is-active 
+    {
+        background-color: #edb966;
+        color: #111111;
+        border-color: #edb966;
+    }
+
+    main 
+    {
+        margin: 14px auto;
+        padding: 0 10px;
+    }
+
+    section.mobile-hidden 
+    {
+        display: none;
+    }
+
+    .ukladslidera 
+    {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 14px;
+    }
+
+    .sliderimg 
+    {
+        max-width: 100%;
+        max-height: 300px;
+    }
+
+    .ukladlotki 
+    {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+    }
+
+    .lotka 
+    {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        padding: 20px 12px;
+    }
+
+    #czpiorko 
+    {
+        height: auto;
+        max-height: 250px;
+        width: auto;
+        max-width: 92%;
+        object-fit: contain;
+    }
+
+    #czbarrel 
+    {
+        height: auto;
+        max-height: 175px;
+        width: auto;
+        max-width: 82%;
+        object-fit: contain;
+    }
+
+    #czgrot 
+    {
+        height: auto;
+        max-height: 110px;
+        width: auto;
+        max-width: 65%;
+        object-fit: contain;
+    }
+
+    .opcjelotki 
+    {
+        min-width: 0;
+        width: 100%;
+    }
+
+    select,
+    button,
+    input 
+    {
+        min-height: 44px;
+        font-size: 16px;
+        width: 100%;
+        box-sizing: border-box;
+    }
 }

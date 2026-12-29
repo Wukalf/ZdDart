@@ -2,6 +2,7 @@
 <html lang="pl">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ZdDart</title>
     <link rel="icon" type="image/jpeg" href="gfx/logo.jpg">
     <link rel="stylesheet" href="css/style.css">
@@ -21,8 +22,14 @@
     </nav>
 </header>
 
+<div class="mobile-tabs" aria-label="Zakładki">
+    <button type="button" data-panel="slider-panel" class="is-active">Slider</button>
+    <button type="button" data-panel="lotka-panel">Składanie lotki</button>
+    <button type="button" data-panel="checkout-panel">Checkouty</button>
+</div>
+
 <main>
-    <section>
+    <section data-panel="slider-panel">
         <h2>Slider</h2>
         <div class="ukladslidera">
             <img id="slajd" src="gfx/winmaubladex.png" alt="Tarcza dart" class="sliderimg">
@@ -32,7 +39,7 @@
         </div>
     </section>
     <br>
-    <section>
+    <section data-panel="lotka-panel">
         <h2>Składanie lotki</h2>
         <div class="ukladlotki">
             <div class="lotka">
@@ -84,7 +91,7 @@
         </div>
     </section>
     <br>
-    <section>
+    <section data-panel="checkout-panel">
         <h2>Checkouty powyżej 100</h2>
         <p>Wpisz liczbę do skończenia od 101 do 170.</p>
         <input type="number" id="punkty" min="101" max="170">
@@ -120,7 +127,7 @@
         const cenapiorka = cenapiorek[wybranepiorko] || 30;
         const suma = cenagrotu + cenabarella + cenapiorka;
 
-        document.getElementById("kosztlotki").innerText = "Koszt zestawu lotek: " + suma + " zł";
+        document.getElementById("kosztlotki").innerText = "Koszt takich lotek to ~" + suma + " zł.";
     }
 
     function zmien(element, plik) {
@@ -268,6 +275,50 @@
         }
         wynik.innerText = "Zamknięcie " + pkt + ": " + droga;
     }
+
+    (function () {
+        const mq = window.matchMedia("(max-width: 768px)");
+        const buttons = document.querySelectorAll(".mobile-tabs button");
+        const panels = document.querySelectorAll("main > section[data-panel]");
+        const spacers = document.querySelectorAll("main > br");
+        let activePanel = "slider-panel";
+
+        function applyTabs() {
+            if (!mq.matches) {
+                panels.forEach((p) => {
+                    p.classList.remove("mobile-hidden");
+                });
+                spacers.forEach((br) => {
+                    br.style.display = "";
+                });
+                return;
+            }
+
+            spacers.forEach((br) => {
+                br.style.display = "none";
+            });
+
+            panels.forEach((p) => {
+                const isMatch = p.dataset.panel === activePanel;
+                p.classList.toggle("mobile-hidden", !isMatch);
+            });
+
+            buttons.forEach((b) => {
+                b.classList.toggle("is-active", b.dataset.panel === activePanel);
+            });
+        }
+
+        buttons.forEach((btn) => {
+            btn.addEventListener("click", function () {
+                activePanel = btn.dataset.panel;
+                applyTabs();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            });
+        });
+
+        mq.addEventListener("change", applyTabs);
+        applyTabs();
+    })();
 </script>
 </body>
 </html>
