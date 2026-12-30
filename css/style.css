@@ -742,3 +742,130 @@ footer
         box-sizing: border-box;
     }
 }
+
+/* ===== SKLEP (KAFELKI VINTED) ===== */
+.siatka-sklep 
+{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.kafelek-sklep 
+{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    padding: 14px;
+    background-color: #1b1b1b;
+    border: 1px solid #2f2f2f;
+    border-radius: 8px;
+    box-sizing: border-box;
+    min-width: 0;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.kafelek-sklep:hover 
+{
+    transform: translateY(-2px);
+    border-color: #edb966;
+}
+
+.kafelek-sklep .vinted-link 
+{
+    width: 100%;
+    margin-top: auto;
+    padding: 6px 10px;
+    background-color: #171717;
+    border: 1px solid #3a3a3a;
+    border-radius: 6px;
+    color: #edb966;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+    box-sizing: border-box;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.kafelek-sklep .vinted-link:hover 
+{
+    background-color: #edb966;
+    color: #111111;
+    border-color: #edb966;
+}
+
+.kafelek-sklep .sklep-img 
+{
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    height: auto;
+    object-fit: cover;
+    background-color: #141414;
+    border-radius: 6px;
+}
+
+.kafelek-sklep .sklep-nazwa 
+{
+    margin: 0;
+    font-size: 15px;
+    color: #eeeeee;
+    font-weight: normal;
+}
+
+.kafelek-sklep .sklep-cena 
+{
+    margin: 0;
+    font-size: 18px;
+    font-weight: normal;
+    color: #f6dcb2;
+}
+
+.kafelek-sklep.wygaszony 
+{
+    opacity: 0.45;
+    filter: grayscale(100%);
+}
+
+.kafelek-sklep.wygaszony:hover 
+{
+    transform: none;
+    border-color: #2f2f2f;
+}
+
+.kafelek-sklep.wygaszony .vinted-link 
+{
+    pointer-events: none;
+    color: #888888;
+    border-color: #333333;
+}
+
+.badge-niedostepne 
+{
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #cccccc;
+    background-color: #2c2c2c;
+    padding: 3px 8px;
+    border-radius: 4px;
+}
+
+@media (max-width: 768px) 
+{
+    .siatka-sklep 
+    {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .kafelek-sklep 
+    {
+        padding: 12px;
+        gap: 10px;
+    }
+}
