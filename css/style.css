@@ -112,6 +112,15 @@ textarea:focus-visible
     transform: none;
 }
 
+.kategorie-tabs button:hover 
+{
+    background-color: #222222;
+    color: #edb966;
+    border-color: #edb966;
+    box-shadow: none;
+    transform: none;
+}
+
 .kategorie-tabs button.is-active 
 {
     background-color: #edb966;
@@ -589,6 +598,15 @@ footer
         transform: none;
     }
 
+    .kategorie-tabs button:hover 
+    {
+        background-color: #222222;
+        color: #edb966;
+        border-color: #edb966;
+        box-shadow: none;
+        transform: none;
+    }
+
     .kategorie-tabs button.is-active 
     {
         background-color: #edb966;
@@ -638,6 +656,15 @@ footer
         background-color: #222222;
         color: #eeeeee;
         border: 1px solid #3a3a3a;
+        box-shadow: none;
+        transform: none;
+    }
+
+    .mobile-tabs button:hover 
+    {
+        background-color: #222222;
+        color: #edb966;
+        border-color: #edb966;
         box-shadow: none;
         transform: none;
     }
