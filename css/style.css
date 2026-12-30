@@ -75,6 +75,20 @@ nav a:hover
     color: #edb966;
     border-bottom-color: #edb966;
 }
+nav a.aktywny,
+nav a[aria-current="page"] 
+{
+    background-color: #111111;
+    color: #edb966;
+    font-weight: bold;
+    padding: 5px 12px 7px;
+    border: 2px solid #edb966;
+    border-bottom: 2px solid #111111;
+    border-radius: 8px 8px 0 0;
+    margin-bottom: -17px;
+    position: relative;
+    z-index: 2;
+}
 
 nav a:focus-visible,
 button:focus-visible,
@@ -567,6 +581,16 @@ footer
         color: #ffe0ad;
         padding: 6px 4px;
         font-size: 15px;
+    }
+
+    nav a.aktywny,
+    nav a[aria-current="page"] 
+    {
+        padding: 5px 10px 7px;
+        border: 2px solid #edb966;
+        border-bottom: 2px solid #111111;
+        border-radius: 8px 8px 0 0;
+        margin-bottom: -14px;
     }
 
     .kategorie-tabs 
