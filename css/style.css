@@ -63,7 +63,7 @@ nav
 
 nav a 
 {
-    color: #ffffff;
+    color: #ffe0ad;
     text-decoration: none;
     padding: 3px 0;
     border-bottom: 2px solid transparent;
@@ -99,6 +99,7 @@ textarea:focus-visible
     display: flex;
     gap: 10px;
     box-sizing: border-box;
+
 }
 
 .kategorie-tabs button 
@@ -106,7 +107,7 @@ textarea:focus-visible
     flex: 1;
     min-height: 44px;
     background-color: #222222;
-    color: #eeeeee;
+    color: white;
     border: 1px solid #3a3a3a;
     box-shadow: none;
     transform: none;
@@ -563,6 +564,7 @@ footer
 
     nav a 
     {
+        color: #ffe0ad;
         padding: 6px 4px;
         font-size: 15px;
     }
