@@ -75,16 +75,18 @@ nav a:hover
     color: #edb966;
     border-bottom-color: #edb966;
 }
+
 nav a.aktywny,
 nav a[aria-current="page"] 
 {
     background-color: #111111;
     color: #edb966;
     font-weight: bold;
-    padding: 5px 12px 7px;
+    align-self: flex-end;
+    padding: 2px 12px 5px;
     border: 2px solid #edb966;
     border-bottom: 2px solid #111111;
-    border-radius: 8px 8px 0 0;
+    border-radius: 7px 7px 0 0;
     margin-bottom: -17px;
     position: relative;
     z-index: 2;
@@ -586,10 +588,11 @@ footer
     nav a.aktywny,
     nav a[aria-current="page"] 
     {
-        padding: 5px 10px 7px;
+        padding: 3px 10px 6px;
         border: 2px solid #edb966;
         border-bottom: 2px solid #111111;
-        border-radius: 8px 8px 0 0;
+        border-radius: 7px 7px 0 0;
+        margin-top: 6px;
         margin-bottom: -14px;
     }
 
